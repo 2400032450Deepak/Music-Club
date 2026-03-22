@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Club</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #2c3e50, #4ca1af);
+            color: white;
+            text-align: center;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a1a1a;
+            padding: 10px 0;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover, .active {
+            background: #ff4757;
+        }
+
+        /* Main Content */
+        main {
+            padding: 50px 20px;
+        }
+
+        section {
+            display: none;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        section h2 {
+            color: #ffd700;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px;
+            background: #ff4757;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: 0.3s ease;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            background: #e84118;
+            transform: scale(1.05);
+        }
+
+        /* Feedback Section */
+        .feedback-form {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .feedback-form label {
+            font-size: 18px;
+        }
+
+        .feedback-form textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+            resize: none;
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .stars span {
+            font-size: 30px;
+            cursor: pointer;
+            color: #ccc;
+        }
+
+        .stars span:hover,
+        .stars span.active {
+            color: gold;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0px -4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* About Section Styles */
+        .about-container {
+            text-align: center;
+        }
+
+        .about-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .animated-text {
+            font-style: italic;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .about-mission {
+            font-size: 16px;
+            margin: 20px 0;
+        }
+
+        .college-details {
+            margin-top: 30px;
+        }
+
+        .college-name {
+            color: #ffd700;
+        }
+
+        .head-name {
+            color: #ff4757;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎵 Welcome to the Music Club 🎶</h1>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About Us</a></li>
+            <li><a href="#" onclick="showPage('features')">Features</a></li>
+            <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+            <li><a href="#" onclick="showPage('join')" class="active">Join Us</a></li>
+            <li><a href="#" onclick="showPage('feedback')">Feedback</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <section id="home" style="display: none;">
+            <h2>Welcome to Our Music Club</h2>
+            <p>A place where music lovers gather to create and share their passion for music.</p>
+            <a href="#" onclick="showPage('join')" class="btn">Join Now</a>
+        </section>
+
+        <section id="about" style="display: none;">
+            <h2>Who We Are</h2>
+            <p>We are a vibrant community of musicians and music lovers who come together to jam, perform, and celebrate music.</p><br>
+			<div class="about-container">
+        <h3 class="about-title">🎶 Welcome to the <span class="highlight">Soul of Music</span> 🎵</h3>
+        <p class="about-text">
+            Music is more than sound—it's passion, connection, and a way of life! <br>
+            <span class="animated-text">Join a family of rhythm, melody, and endless creativity.</span>
+        </p>
+        <p class="about-mission">
+            Whether you're a <span class="highlight">singer</span>, a <span class="highlight">musician</span>, a <span class="highlight">composer</span>, or just a music lover,  
+            we have a place for YOU!  
+        </p>
+		<div class="college-details">
+            <h3>🎓 Affiliated with <span class="college-name">Koneru Lakshmiah Deemed to be University</span></h3>
+            <p>Recognized as an official club under the leadership of our esteemed College Head, <span class="head-name">Dr.p. Dinesh Chandra</span>.</p>
+			<br><br>
+			<img src="./Music Club_files/images (4).jpeg" style="width:100%; border-radius: 5px;"><br>
+            <p>Certified and supported by the college administration to foster musical talents.</p>
+        </div>
+    </div>
+        </section>
+
+        <section id="features" style="display: none;">
+            <h2>What We Offer</h2>
+            <p>We host jam sessions, live performances, music production workshops, and much more.</p>
+        </section>
+
+        <section id="gallery" style="display: none;">
+            <h2>Our Memories</h2>
+            <p>Check out our latest events and performances.</p>
+            <img src="./Music Club_files/MixMusic.webp" style="width:100%; border-radius: 5px;"><br>
+			<br>
+			<img src="./Music Club_files/images (1).jpeg" style="width:100%; border-radius: 5px;"><br>
+			<br>
+			<img src="./Music Club_files/images (2).jpeg" style="width:100%; border-radius: 5px;"><br>
+			<br>
+			<img src="./Music Club_files/images.jpeg" style="width:100%; border-radius: 5px;"><br>
+			<br>
+        </section>
+
+        <section id="join" style="display: block;">
+            <h2>Become a Member</h2>
+            <p>Join our music club and take your passion for music to the next level.</p><br>
+			<p>Fill in your details below to join our music club!</p><br>
+			<br>
+			<br>
+            <form id="joinForm">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                 <br>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                 <br>
+                <div class="form-group">
+                    <label for="year">Academic Year:</label>
+                    <input type="text" id="year" name="year" placeholder="Enter academic year" required>
+                </div>
+                 <br>
+                <div class="form-group">
+                    <label for="interest">Your Interest:</label>
+                    <select id="interest" name="interest">
+                        <option value="Singer">Singer</option>
+                        <option value="Instrumentalist">Instrumentalist</option>
+                        <option value="Songwriter">Songwriter</option>
+                        <option value="Producer">Producer</option>
+                    </select>
+                </div>
+                 <br>
+                <button type="button" class="btn" onclick="submitForm()">Submit</button>
+            </form>
+        </section>
+
+        <!-- Feedback Section -->
+        <section id="feedback" style="display: none;">
+            <h2>Give Your Feedback</h2>
+            <p>We’d love to hear your thoughts on our club!</p>
+            <form class="feedback-form">
+                <label for="feedback-text">Your Feedback:</label>
+                <textarea id="feedback-text" placeholder="Write your feedback here..."></textarea>
+
+                <label>Rate Us:</label>
+                <div class="stars">
+                    <span onclick="rate(1)">★</span>
+                    <span onclick="rate(2)">★</span>
+                    <span onclick="rate(3)">★</span>
+                    <span onclick="rate(4)">★</span>
+                    <span onclick="rate(5)">★</span>
+                </div>
+
+                <button type="button" class="btn" onclick="submitFeedback()">Submit</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Music Club. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function showPage(page) {
+            document.querySelectorAll('main section').forEach(section => section.style.display = 'none');
+            document.getElementById(page).style.display = 'block';
+
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function submitForm() {
+            alert("Thank you for joining! We will contact you soon.");
+        }
+
+        function rate(stars) {
+            document.querySelectorAll(".stars span").forEach((star, index) => {
+                star.classList.toggle("active", index < stars);
+            });
+        }
+
+        function submitFeedback() {
+            alert("Thank you for your feedback!");
+        }
+    </script>
+
+
+</body></html>
